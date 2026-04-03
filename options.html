@@ -22,12 +22,25 @@
         <div class="container20"></div>
         <div class="center">
             <wl-card class="column">
+                <wl-title level="3">Routing Mode</wl-title>
+                <div class="container20"></div>
+                <select id="routingmode">
+                    <option value="legacy">Normal mode: Proxy everything except list</option>
+                    <option value="reverse">Reverse mode: Proxy only list (with wildcard subdomains)</option>
+                </select>
+            </wl-card>
+        </div>
+        <div class="container20"></div>
+        <div class="center">
+            <wl-card class="column">
                 <div class="row">
                     <wl-title level="3"><a href="https://github.com/txthinking/bypass/blob/master/china_domain.txt">Bypass List</a></wl-title>
                     <wl-switch checked id="bypassswitch"></wl-switch>
                 </div>
                 <div class="container20"></div>
                 <wl-textarea id="bypassdomain" class="bypassdomain" rows="100"></wl-textarea>
+                <div class="container20"></div>
+                <wl-text>Normal mode: list goes DIRECT (bypass proxy). Reverse mode: list goes via proxy. Wildcard subdomains are enabled in both modes.</wl-text>
             </wl-card>
         </div>
         <div class="container20"></div>

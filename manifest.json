@@ -2,7 +2,7 @@
     "name": "Socks5 Configurator",
     "description": "Configure your browser with socks5 proxy",
     "homepage_url": "https://www.txthinking.com",
-    "version": "2023.6.12",
+    "version": "2026.4.3",
     "background": {
         "service_worker": "background.js"
     },

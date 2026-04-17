@@ -1,5 +1,42 @@
 document.querySelector('#ing').style.display='none';
 
+// Theme: detect system preference, then override with saved preference
+function getSystemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+    if (theme === 'dark') {
+        document.body.classList.add('dark');
+        document.querySelector('#themeToggle').textContent = '\u2600'; // sun
+    } else {
+        document.body.classList.remove('dark');
+        document.querySelector('#themeToggle').textContent = '\u263E'; // moon
+    }
+}
+
+// On load: use saved theme, or fall back to system preference
+chrome.storage.local.get('theme', t => {
+    var theme = t.theme || getSystemTheme();
+    applyTheme(theme);
+});
+
+// Listen for system theme changes (only apply if user hasn't manually chosen)
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    chrome.storage.local.get('theme', t => {
+        if (!t.theme) {
+            applyTheme(e.matches ? 'dark' : 'light');
+        }
+    });
+});
+
+document.querySelector('#themeToggle').addEventListener('click', () => {
+    var isDark = document.body.classList.contains('dark');
+    var newTheme = isDark ? 'light' : 'dark';
+    applyTheme(newTheme);
+    chrome.storage.local.set({ theme: newTheme });
+});
+
 if(navigator.language.toLowerCase().startsWith("zh-")){
     document.querySelector('#brook').style.display = 'none';
     document.querySelector('#shiliew').style.display = 'none';

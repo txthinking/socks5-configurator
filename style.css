@@ -1,12 +1,60 @@
+/* Light mode (default) */
+:root {
+    --theme-bg: #f0f2f5;
+    --theme-card-bg: #ffffff;
+    --theme-text: #1a1a1a;
+    --theme-text-secondary: #555;
+    --theme-btn-bg: #1a1a1a;
+    --theme-btn-color: #ffffff;
+    --theme-switch-checked: #1a1a1a;
+    --theme-spinner-buffer: #1a1a1a;
+    --theme-spinner-color: #ffffff;
+    --theme-footer-bg: #ffffff;
+    --theme-footer-btn-color: #1a1a1a;
+    --theme-footer-text-color: #919191;
+    --theme-link-color: inherit;
+    --theme-input-bg: #ffffff;
+    --theme-input-color: #1a1a1a;
+    --theme-input-border: rgba(0,0,0,0.12);
+    --theme-card-hey-shadow: rgb(95, 206, 174) 0px 6px 12px;
+    --theme-toggle-bg: #1a1a1a;
+    --theme-toggle-color: #ffffff;
+}
+
+/* Dark mode */
+body.dark {
+    --theme-bg: #1e1e1e;
+    --theme-card-bg: #2d2d2d;
+    --theme-text: #cccccc;
+    --theme-text-secondary: #999;
+    --theme-btn-bg: #3c3c3c;
+    --theme-btn-color: #cccccc;
+    --theme-switch-checked: #5fceae;
+    --theme-spinner-buffer: #3c3c3c;
+    --theme-spinner-color: #cccccc;
+    --theme-footer-bg: #252526;
+    --theme-footer-btn-color: #cccccc;
+    --theme-footer-text-color: #888;
+    --theme-link-color: #5fceae;
+    --theme-input-bg: #3c3c3c;
+    --theme-input-color: #cccccc;
+    --theme-input-border: rgba(255,255,255,0.1);
+    --theme-card-hey-shadow: rgba(95, 206, 174, 0.4) 0px 6px 12px;
+    --theme-toggle-bg: #3c3c3c;
+    --theme-toggle-color: #cccccc;
+}
+
 body{
     margin:0;
-    background-color:#f0f2f5;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
     display: flex;
     min-height: 100vh;
     flex-direction: column;
+    transition: background-color 0.3s, color 0.3s;
 }
 .hey {
-    --card-elevation: rgb(95, 206, 174) 0px 6px 12px;
+    --card-elevation: var(--theme-card-hey-shadow);
 }
 .red {
     color: red;
@@ -17,21 +65,61 @@ body{
 wl-card{
     padding: 30px;
     --card-elevation: 0;
+    --card-bg: var(--theme-card-bg);
+    --card-color: var(--theme-text);
+    background-color: var(--theme-card-bg);
+    color: var(--theme-text);
+    transition: background-color 0.3s, color 0.3s;
+}
+wl-title {
+    color: var(--theme-text);
 }
 a,a:link,a:visited,a:hover,a:active{
-    color:inherit;
+    color: var(--theme-link-color);
 }
 wl-button {
-    --button-color: white;
-    --button-bg: black;
+    --button-color: var(--theme-btn-color);
+    --button-bg: var(--theme-btn-bg);
 }
 wl-progress-spinner{
-    --progress-spinner-buffer-color: black;
-    --progress-spinner-color: white;
+    --progress-spinner-buffer-color: var(--theme-spinner-buffer);
+    --progress-spinner-color: var(--theme-spinner-color);
     --progress-spinner-size: 1rem;
 }
 wl-switch{
-    --switch-color-checked:black;
+    --switch-color-checked: var(--theme-switch-checked);
+}
+wl-textfield, wl-textarea {
+    --input-bg: var(--theme-input-bg);
+    --input-color: var(--theme-input-color);
+    --input-border-color: var(--theme-input-border);
+    color: var(--theme-text);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--theme-toggle-bg);
+    color: var(--theme-toggle-color);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.theme-toggle:hover {
+    opacity: 0.85;
 }
 
 .column {
@@ -56,15 +144,15 @@ wl-switch{
     height:30px;
 }
 .footer{
-display:flex;flex-direction:row;background-color:white;justify-content:space-between;margin-top:auto;padding:20px;
+    display:flex;flex-direction:row;background-color: var(--theme-footer-bg);justify-content:space-between;margin-top:auto;padding:20px;transition: background-color 0.3s;
 }
 .footer1{
-display:flex;width:100%;flex-direction:row;justify-content:space-between;align-items:flex-start;flex-wrap: wrap;
+    display:flex;width:100%;flex-direction:row;justify-content:space-between;align-items:flex-start;flex-wrap: wrap;
 }
 .footer wl-button{
-color:black;text-transform:none;
+    color: var(--theme-footer-btn-color);text-transform:none;
 }
 .footer wl-text{
-color:#919191;margin-top:10px;
+    color: var(--theme-footer-text-color);margin-top:10px;
 }
 
